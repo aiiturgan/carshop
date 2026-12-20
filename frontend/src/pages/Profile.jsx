@@ -93,7 +93,7 @@ export default function Profile() {
     if (!window.confirm('Delete your account permanently? This cannot be undone.')) return;
     try {
       await api.delete(`/users/${user.id}`);
-      logout(); navigate('/');
+      navigate('/'); logout();
     } catch (err) { flash('err', errMsg(err)); }
   };
 
