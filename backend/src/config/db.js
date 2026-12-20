@@ -6,8 +6,10 @@ types.setTypeParser(1700, (v) => parseFloat(v));
 
 // Hosted databases (Neon, Supabase...) give one DATABASE_URL and require SSL.
 // Docker / local development keep using the separate DB_* variables.
-const config = process.env.DATABASE_URL
-  ? { connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 5 }
+// CARSHOP_DATABASE_URL (a Neon store connected with the prefix "CARSHOP") wins over DATABASE_URL.
+const databaseUrl = process.env.CARSHOP_DATABASE_URL || process.env.DATABASE_URL;
+const config = databaseUrl
+  ? { connectionString: databaseUrl, ssl: { rejectUnauthorized: false }, max: 5 }
   : {
       host: process.env.DB_HOST || 'localhost',
       port: Number(process.env.DB_PORT) || 5432,
