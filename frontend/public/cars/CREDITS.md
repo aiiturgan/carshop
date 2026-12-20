@@ -20,3 +20,5 @@ Photos come from Wikimedia Commons and are used under the licenses shown. CC BY-
 | 14 | Tesla Model Y Performance | Alexander Migl | CC BY-SA 4.0 | [Tesla Model Y 1X7A6211.jpg](https://commons.wikimedia.org/wiki/File:Tesla_Model_Y_1X7A6211.jpg) |
 | 15 | Changan UNI-K | Jengtingchen | CC BY-SA 4.0 | [Changan UNI-K 001.jpg](https://commons.wikimedia.org/wiki/File:Changan_UNI-K_001.jpg) |
 | 16 | Changan CS75 Plus | User3204 | CC BY-SA 4.0 | [2019 Chang'an CS75 Plus (front).jpg](https://commons.wikimedia.org/wiki/File:2019_Chang%27an_CS75_Plus_(front).jpg) |
+
+**Home page hero photo** (`frontend/public/hero.jpg`): [Porsche 992 Carrera S coupe IMG 5832.jpg](https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5832.jpg) by Alexander Migl, CC BY-SA 4.0.

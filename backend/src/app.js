@@ -7,7 +7,10 @@ const { notFound, errorHandler } = require('./middleware/error');
 const app = express();
 app.set('trust proxy', 1); // we run behind nginx
 
-app.use(helmet());
+// Admins may paste any https image link for a car photo, so images are allowed from https sources.
+app.use(helmet({
+  contentSecurityPolicy: { directives: { ...helmet.contentSecurityPolicy.getDefaultDirectives(), 'img-src': ["'self'", 'data:', 'https:'] } },
+}));
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
 if (process.env.NODE_ENV !== 'test') app.use(morgan('dev'));

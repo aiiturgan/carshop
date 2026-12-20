@@ -1,7 +1,7 @@
 // Integration tests: registration, e-mail verification, JWT, CRUD, 2FA (TOTP + e-mail), data isolation.
 // Needs the running API and the same DB_* / JWT_SECRET variables the API uses:
 //   API_URL (default http://localhost:5000/api), DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME, JWT_SECRET,
-//   ADMIN_EMAIL / ADMIN_PASSWORD (default admin@carshop.local / AdminPass123)
+//   ADMIN_EMAIL / ADMIN_PASSWORD (the admin created by the API; the admin test is skipped when they are not set)
 // The test signs the e-mail verification token itself, so it does not need a real mailbox.
 const test = require('node:test');
 const assert = require('node:assert');
@@ -131,13 +131,13 @@ test('favorites and profile CRUD; users cannot access other accounts', async () 
   assert.strictEqual((await call('GET', '/admin/stats', null, A.token)).status, 403);
 });
 
-test('admin can create, update and delete cars; normal users cannot', async () => {
+test('admin can create, update and delete cars; normal users cannot', { skip: !process.env.ADMIN_PASSWORD && 'set ADMIN_EMAIL and ADMIN_PASSWORD' }, async () => {
   const car = { brand: 'TestBrand', model: 'T1', year: 2024, price: 12345, mileage: 10, fuel_type: 'Petrol',
     transmission: 'Manual', engine: '1.0L', body_type: 'Sedan', description: 'test car' };
   assert.strictEqual((await call('POST', '/cars', car, A.token)).status, 403);
 
   const admin = await call('POST', '/auth/login', {
-    email: process.env.ADMIN_EMAIL || 'admin@carshop.local', password: process.env.ADMIN_PASSWORD || 'AdminPass123' });
+    email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD });
   assert.strictEqual(admin.status, 200, JSON.stringify(admin.data));
   assert.strictEqual(admin.data.twoFactorRequired, false);
   const t = admin.data.token;
