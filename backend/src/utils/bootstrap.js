@@ -13,6 +13,34 @@ async function migrate() {
     ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;`);
 }
 
+// Photos of the 16 sample cars (files in frontend/public/cars, credits in CREDITS.md).
+// Only fills EMPTY image_url values, so photos set by an admin are never overwritten.
+const SAMPLE_PHOTOS = [
+  ['BMW', 'M3 Competition', '/cars/1.jpg'],
+  ['BMW', 'X5 xDrive40i', '/cars/2.jpg'],
+  ['Mercedes-Benz', 'E 300', '/cars/3.jpg'],
+  ['Mercedes-Benz', 'G 63 AMG', '/cars/4.jpg'],
+  ['Toyota', 'Camry XSE', '/cars/5.jpg'],
+  ['Toyota', 'RAV4 Hybrid XSE', '/cars/6.jpg'],
+  ['Lexus', 'RX 350h', '/cars/7.jpg'],
+  ['Lexus', 'LC 500', '/cars/8.jpg'],
+  ['Audi', 'A6 Prestige', '/cars/9.jpg'],
+  ['Audi', 'RS 6 Avant', '/cars/10.jpg'],
+  ['Porsche', '911 Carrera S', '/cars/11.jpg'],
+  ['Porsche', 'Taycan 4S', '/cars/12.jpg'],
+  ['Tesla', 'Model 3 Long Range', '/cars/13.jpg'],
+  ['Tesla', 'Model Y Performance', '/cars/14.jpg'],
+  ['Changan', 'UNI-K', '/cars/15.jpg'],
+  ['Changan', 'CS75 Plus', '/cars/16.jpg'],
+];
+async function fillSamplePhotos() {
+  for (const [brand, model, url] of SAMPLE_PHOTOS) {
+    await pool.query(
+      `UPDATE cars SET image_url = $3 WHERE brand = $1 AND model = $2 AND (image_url IS NULL OR image_url = '')`,
+      [brand, model, url]);
+  }
+}
+
 // Creates the first administrator from ADMIN_EMAIL / ADMIN_PASSWORD (if set).
 async function ensureAdmin() {
   const email = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
@@ -30,4 +58,4 @@ async function ensureAdmin() {
   console.log(`Admin account created: ${email}`);
 }
 
-module.exports = { migrate, ensureAdmin };
+module.exports = { migrate, ensureAdmin, fillSamplePhotos };

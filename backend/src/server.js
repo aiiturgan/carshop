@@ -9,7 +9,7 @@ for (const key of ['JWT_SECRET', 'DB_USER', 'DB_PASSWORD', 'DB_NAME', 'CLIENT_UR
   }
 }
 const app = require('./app');
-const { migrate, ensureAdmin } = require('./utils/bootstrap');
+const { migrate, ensureAdmin, fillSamplePhotos } = require('./utils/bootstrap');
 
 async function connectWithRetry(tries = 20) {
   for (let i = 1; i <= tries; i++) {
@@ -25,6 +25,7 @@ async function connectWithRetry(tries = 20) {
 (async () => {
   await connectWithRetry();
   await migrate();
+  await fillSamplePhotos();
   await ensureAdmin();
   const port = process.env.PORT || 5000;
   app.listen(port, () => console.log(`CarShop API listening on port ${port}`));

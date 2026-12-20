@@ -115,6 +115,10 @@ The frontend is a static build and the Express app runs as one serverless functi
 
 Note: serverless functions keep rate-limit counters per instance, so the IP rate limiter is weaker than on a single server; the 5-attempt limit on 2FA codes is stored in the database and stays strict.
 
+## Car photos
+
+The 16 sample cars use photos from Wikimedia Commons (CC BY-SA 4.0 / CC0), stored in `frontend/public/cars/`. Authors and licenses: [frontend/public/cars/CREDITS.md](frontend/public/cars/CREDITS.md). On start the backend fills only empty `image_url` values, so photos set by the admin are never overwritten.
+
 ## 6. API endpoints
 
 | Method | Endpoint | Access | Description |

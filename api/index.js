@@ -5,7 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const app = require('../backend/src/app');
 const pool = require('../backend/src/config/db');
-const { migrate, ensureAdmin } = require('../backend/src/utils/bootstrap');
+const { migrate, ensureAdmin, fillSamplePhotos } = require('../backend/src/utils/bootstrap');
 
 let ready;
 function prepareDatabase() {
@@ -21,6 +21,7 @@ function prepareDatabase() {
         await pool.query(fs.readFileSync(path.join(__dirname, '../database/init.sql'), 'utf8'));
       }
       await migrate();
+      await fillSamplePhotos();
       await ensureAdmin();
     })().catch((err) => { ready = null; throw err; }); // retry on the next request if it failed
   }
