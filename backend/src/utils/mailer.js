@@ -9,7 +9,11 @@ function getTransporter() {
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
       port,
       secure: port === 465,
-      auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+      // Google shows app passwords as 4 groups separated by spaces; they must be sent without spaces.
+      auth: {
+        user: (process.env.SMTP_USER || '').trim(),
+        pass: (process.env.SMTP_PASS || '').replace(/\s+/g, ''),
+      },
     });
   }
   return transporter;
