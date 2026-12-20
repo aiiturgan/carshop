@@ -22,7 +22,21 @@ function prepareDatabase() {
   return ready;
 }
 
+// TEMPORARY read-only diagnostics (table/column names and row counts only). Removed after use.
+async function diag(req, res) {
+  if (!process.env.DIAG_TOKEN || req.headers['x-diag-token'] !== process.env.DIAG_TOKEN) return res.status(404).end();
+  const t = await pool.query(`SELECT table_schema, table_name FROM information_schema.tables WHERE table_schema NOT IN ('pg_catalog','information_schema') ORDER BY 1,2`);
+  const out = [];
+  for (const r of t.rows) {
+    const cols = await pool.query(`SELECT column_name FROM information_schema.columns WHERE table_schema=$1 AND table_name=$2 ORDER BY ordinal_position`, [r.table_schema, r.table_name]);
+    const n = await pool.query(`SELECT COUNT(*)::int AS n FROM "${r.table_schema}"."${r.table_name}"`);
+    out.push({ schema: r.table_schema, table: r.table_name, rows: n.rows[0].n, columns: cols.rows.map((c) => c.column_name) });
+  }
+  res.json(out);
+}
+
 module.exports = async (req, res) => {
+  if (req.url.startsWith('/api/_diag')) return diag(req, res).catch((e) => res.status(500).json({ error: e.message }));
   if (req.url.startsWith('/api/health')) return app(req, res); // health check does not need the database
   try {
     await prepareDatabase();
