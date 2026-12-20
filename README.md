@@ -2,6 +2,8 @@
 
 **Author: Jumabek** · College Final Project
 
+**Live demo:** https://carshop-sigma.vercel.app · **Source:** https://github.com/aiiturgan/carshop
+
 CarShop is a full-stack car dealership website: browse and filter a car catalog, save favorites, send inquiries to the seller, and manage everything from an admin dashboard. Accounts are protected with JWT authentication, e-mail verification and optional two-factor authentication (2FA).
 
 ## Tech stack
@@ -98,9 +100,9 @@ The frontend is a static build and the Express app runs as one serverless functi
 
    | Variable | Value |
    |---|---|
-   | `DATABASE_URL` | Neon connection string |
+   | `DATABASE_URL` (or `CARSHOP_DATABASE_URL`) | Neon connection string (use a dedicated database for CarShop; the app refuses to initialise a database that holds another app's `users` table) |
    | `JWT_SECRET` | long random string |
-   | `CLIENT_URL` | your Vercel URL, e.g. `https://carshop-jumabek.vercel.app` |
+   | `CLIENT_URL` | your Vercel URL, e.g. `https://carshop-sigma.vercel.app` |
    | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | your SMTP settings |
    | `TWOFA_ENC_KEY` | long random string (encrypts 2FA secrets) |
 
